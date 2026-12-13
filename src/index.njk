@@ -1,0 +1,80 @@
+---
+layout: layouts/base.njk
+title: Start
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Gemeinsam für die Kinder <span>in {{ verein.ort }}</span></h1>
+      <p class="lead">Wir sind Eltern, Großeltern, Freundinnen und Freunde des {{ verein.kindergartenGenitiv }}. Mit Beiträgen, Spenden und viel Herzblut machen wir möglich, was im normalen Kita-Budget keinen Platz hat.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/mitglied-werden/">Mitglied werden</a>
+        <a class="btn btn-secondary" href="/spenden/">Jetzt spenden</a>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 400 340" role="img" aria-label="Illustration: Kindergarten mit Sonne und Baum">
+      <circle cx="320" cy="70" r="42" fill="#F6B73C"/>
+      <g stroke="#F6B73C" stroke-width="7" stroke-linecap="round">
+        <line x1="320" y1="8" x2="320" y2="18"/><line x1="382" y1="70" x2="372" y2="70"/><line x1="364" y1="26" x2="357" y2="33"/><line x1="276" y1="26" x2="283" y2="33"/><line x1="364" y1="114" x2="357" y2="107"/>
+      </g>
+      <ellipse cx="200" cy="318" rx="200" ry="26" fill="#BFE3C6"/>
+      <rect x="70" y="160" width="190" height="150" rx="10" fill="#fff" stroke="#EADFCF" stroke-width="3"/>
+      <path d="M55 170 L165 85 L275 170 Z" fill="#D9604A"/>
+      <rect x="145" y="240" width="40" height="70" rx="20" fill="#2F8579"/>
+      <rect x="92" y="190" width="40" height="38" rx="8" fill="#DCF0EC" stroke="#2F8579" stroke-width="3"/>
+      <rect x="198" y="190" width="40" height="38" rx="8" fill="#DCF0EC" stroke="#2F8579" stroke-width="3"/>
+      <circle cx="165" cy="135" r="13" fill="#FDEBC4"/>
+      <rect x="318" y="220" width="14" height="90" rx="5" fill="#8B5E3C"/>
+      <circle cx="325" cy="200" r="42" fill="#5DB37E"/><circle cx="300" cy="225" r="26" fill="#4FA470"/><circle cx="350" cy="225" r="26" fill="#4FA470"/>
+      <circle cx="310" cy="190" r="5" fill="#D9604A"/><circle cx="340" cy="210" r="5" fill="#D9604A"/><circle cx="322" cy="228" r="5" fill="#D9604A"/>
+      <g fill="#F6B73C"><circle cx="40" cy="300" r="7"/><circle cx="60" cy="306" r="6"/><circle cx="290" cy="306" r="6"/></g>
+    </svg>
+  </div>
+  {% include "partials/wave.njk" %}
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 style="margin-top:0">Was wir tun</h2>
+    <div class="grid grid-3">
+      <div class="card"><div class="icon bg-sonne" aria-hidden="true">🧸</div><h3>Anschaffungen</h3><p>Spielgeräte, Bücher, Bastel- und Lernmaterial – wir finanzieren, was den Kita-Alltag bunter macht.</p></div>
+      <div class="card"><div class="icon bg-tuerkis" aria-hidden="true">🚌</div><h3>Ausflüge &amp; Projekte</h3><p>Wir unterstützen Ausflüge, Theaterbesuche und besondere Projekte, damit alle Kinder dabei sein können.</p></div>
+      <div class="card"><div class="icon bg-koralle" aria-hidden="true">🎉</div><h3>Feste &amp; Gemeinschaft</h3><p>Sommerfest, Basare und St. Martin: Wir packen mit an und bringen Familien zusammen.</p></div>
+    </div>
+    <p style="margin-top:1.5rem"><a href="/foerderung/">Mehr darüber, was wir fördern →</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>Nächste Termine</h2><a href="/termine/">Alle Termine →</a></div>
+    <ul class="termin-liste" data-nur-kommend>
+      {%- for t in collections.termineKommend | limit(3) %}{% include "partials/termin.njk" %}{% endfor %}
+    </ul>
+    <p class="leer" data-leer-hinweis {% if collections.termineKommend.length %}hidden{% endif %}>Aktuell sind keine Termine geplant – schaut bald wieder vorbei!</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Aktuelles</h2><a href="/aktuelles/">Alle Beiträge →</a></div>
+    <div class="grid grid-3">
+      {%- for b in collections.aktuelles | limit(3) %}{% include "partials/beitrag-karte.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container grid grid-2" style="align-items:center">
+    <div>
+      <h2 style="margin-top:0">Mach mit!</h2>
+      <p>Schon mit einem kleinen Jahresbeitrag von {{ verein.beitrag.jahresbeitrag }} hilfst du, Wünsche der Kinder zu erfüllen. Und wer mag, packt bei Festen mit an – jede helfende Hand zählt.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/mitglied-werden/">Mitglied werden</a><a class="btn btn-secondary" href="/kontakt/">Kontakt aufnehmen</a></div>
+    </div>
+    <div class="box box-sonne">
+      <h3>Spenden sind steuerlich absetzbar</h3>
+      <p>Als gemeinnütziger Verein stellen wir auf Wunsch eine Zuwendungsbestätigung aus. Bis 300 € genügt der Kontoauszug.</p>
+      <p><a href="/spenden/">Zur Bankverbindung →</a></p>
+    </div>
+  </div>
+</section>

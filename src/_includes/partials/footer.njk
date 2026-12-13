@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-title">{{ verein.name }}</p>
+      <p>{{ verein.adresse.strasse }}<br>{{ verein.adresse.plz }} {{ verein.adresse.ort }}</p>
+      <p><a href="mailto:{{ verein.email }}">{{ verein.email }}</a></p>
+    </div>
+    <div>
+      <p class="footer-title">Mitmachen</p>
+      <ul>
+        <li><a href="/mitglied-werden/">Mitglied werden</a></li>
+        <li><a href="/spenden/">Spenden</a></li>
+        <li><a href="/termine/">Termine</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Rechtliches</p>
+      <ul>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/downloads/">Satzung &amp; Downloads</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ "" | jahr }} {{ verein.name }} · {{ verein.slogan }}</p>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-head">
+  <div class="container">
+    <h1>{{ title }}</h1>
+    {% if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+  </div>
+  {% include "partials/wave.njk" %}
+</section>
+<div class="container content {{ contentClass }}">
+  {{ content | safe }}
+</div>

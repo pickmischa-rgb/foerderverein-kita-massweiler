@@ -1,0 +1,8 @@
+<li class="termin" data-termin-datum="{{ t.date | isoDatum }}">
+  <div class="termin-datum" aria-hidden="true"><strong>{{ t.date | tag }}</strong><span>{{ t.date | monatKurz }}</span></div>
+  <div>
+    <h3>{{ t.data.title }}{% if t.data.beispiel %} <span class="platzhalter" title="Beispieltermin – bitte ersetzen oder löschen">Beispiel</span>{% endif %}</h3>
+    <p class="meta">{{ t.date | datumLang }}{% if t.data.uhrzeit %} · {{ t.data.uhrzeit }}{% endif %}{% if t.data.ort %} · {{ t.data.ort }}{% endif %}</p>
+    {{ t.content | safe }}
+  </div>
+</li>

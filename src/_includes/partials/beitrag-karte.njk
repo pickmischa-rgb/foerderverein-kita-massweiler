@@ -1,0 +1,6 @@
+<article class="card beitrag-karte">
+  <time datetime="{{ b.date | isoDatum }}">{{ b.date | datum }}</time>
+  <h3><a href="{{ b.url }}">{{ b.data.title }}</a>{% if b.data.beispiel %} <span class="platzhalter">Beispiel</span>{% endif %}</h3>
+  <p>{{ b.data.teaser }}</p>
+  <a class="weiter" href="{{ b.url }}">Weiterlesen →</a>
+</article>

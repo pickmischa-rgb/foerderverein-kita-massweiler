@@ -1,0 +1,14 @@
+{
+  "url": "https://www.foerderverein-kita-massweiler.de",
+  "sprache": "de",
+  "navigation": [
+    { "titel": "Start", "url": "/" },
+    { "titel": "Über uns", "url": "/ueber-uns/" },
+    { "titel": "Was wir fördern", "url": "/foerderung/" },
+    { "titel": "Termine", "url": "/termine/" },
+    { "titel": "Aktuelles", "url": "/aktuelles/" },
+    { "titel": "Mitglied werden", "url": "/mitglied-werden/" },
+    { "titel": "Spenden", "url": "/spenden/" },
+    { "titel": "Kontakt", "url": "/kontakt/" }
+  ]
+}

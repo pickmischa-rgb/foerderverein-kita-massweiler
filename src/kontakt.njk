@@ -1,0 +1,41 @@
+---
+layout: layouts/page.njk
+title: Kontakt
+intro: Fragen, Ideen oder Lust mitzuhelfen? Wir freuen uns auf deine Nachricht.
+---
+<div class="grid grid-2">
+  <div>
+    <form id="kontaktformular" class="form" data-empfaenger="{{ verein.email }}">
+      <div class="form-row">
+        <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div><label for="email">E-Mail</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      </div>
+      <div><label for="betreff">Worum geht es?</label>
+        <select id="betreff" name="betreff">
+          <option>Allgemeine Frage</option>
+          <option>Mitgliedschaft</option>
+          <option>Spende / Zuwendungsbestätigung</option>
+          <option>Ich möchte mithelfen</option>
+          <option>Idee / Anregung</option>
+        </select>
+      </div>
+      <div><label for="nachricht">Nachricht</label><textarea id="nachricht" name="nachricht" rows="6" required></textarea></div>
+      <button class="btn btn-primary" type="submit">Nachricht im E-Mail-Programm öffnen</button>
+      <p class="hinweis">Beim Absenden öffnet sich dein E-Mail-Programm mit der vorbereiteten Nachricht. Es werden keine Daten über diese Webseite gespeichert.</p>
+    </form>
+  </div>
+  <div>
+    <div class="box box-sonne" style="margin-top:0">
+      <h3>So erreichst du uns</h3>
+      <p><strong>{{ verein.name }}</strong><br>{{ verein.adresse.strasse }}<br>{{ verein.adresse.plz }} {{ verein.adresse.ort }}</p>
+      <p>E-Mail: <a href="mailto:{{ verein.email }}">{{ verein.email }}</a>{% if verein.telefon %}<br>Telefon: {{ verein.telefon }}{% endif %}</p>
+      <p>Oder sprich uns einfach beim Bringen und Abholen im Kindergarten an!</p>
+    </div>
+    {% if verein.social.facebook or verein.social.instagram %}
+    <div class="box box-tuerkis"><h3>Folgt uns</h3><p>
+      {% if verein.social.facebook %}<a href="{{ verein.social.facebook }}" rel="noopener">Facebook</a> {% endif %}
+      {% if verein.social.instagram %}<a href="{{ verein.social.instagram }}" rel="noopener">Instagram</a>{% endif %}
+    </p></div>
+    {% endif %}
+  </div>
+</div>

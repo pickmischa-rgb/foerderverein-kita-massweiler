@@ -1,0 +1,25 @@
+---
+layout: layouts/page.njk
+title: Impressum
+contentClass: prose
+---
+<h2 style="margin-top:0">Angaben gemäß § 5 DDG</h2>
+<p>{{ verein.name }}<br>{{ verein.adresse.strasse }}<br>{{ verein.adresse.plz }} {{ verein.adresse.ort }}</p>
+
+<h3>Vertreten durch den Vorstand</h3>
+<p>{% for p in verein.vorstand %}{{ p.name }} ({{ p.rolle }}){% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+
+<h3>Kontakt</h3>
+<p>E-Mail: <a href="mailto:{{ verein.email }}">{{ verein.email }}</a>{% if verein.telefon %}<br>Telefon: {{ verein.telefon }}{% endif %}</p>
+
+<h3>Registereintrag</h3>
+<p>Eingetragen im Vereinsregister.<br>Registergericht: {{ verein.registergericht }}<br>Registernummer: {{ verein.registernummer }}</p>
+
+<h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+<p>{{ verein.vorstand[0].name }}, {{ verein.adresse.strasse }}, {{ verein.adresse.plz }} {{ verein.adresse.ort }}</p>
+
+<h3>Haftung für Links</h3>
+<p>Unsere Webseite enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+
+<h3>Bildrechte</h3>
+<p>Fotos von Kindern veröffentlichen wir ausschließlich mit schriftlicher Einwilligung der Erziehungsberechtigten.</p>

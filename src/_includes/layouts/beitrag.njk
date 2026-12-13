@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-head">
+  <div class="container">
+    <p class="meta"><a href="/aktuelles/">← Aktuelles</a> · <time datetime="{{ page.date | isoDatum }}">{{ page.date | datum }}</time></p>
+    <h1>{{ title }}</h1>
+  </div>
+  {% include "partials/wave.njk" %}
+</section>
+<article class="container content prose">
+  {% if bild %}<img class="beitrag-bild" src="{{ bild }}" alt="{{ bildAlt or title }}">{% endif %}
+  {{ content | safe }}
+</article>

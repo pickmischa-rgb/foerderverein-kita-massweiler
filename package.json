@@ -1,0 +1,14 @@
+{
+  "name": "foerderverein-kita-massweiler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Webseite des Förderverein Kindergarten Maßweiler e.V.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "@fontsource/nunito": "^5.2.6"
+  }
+}

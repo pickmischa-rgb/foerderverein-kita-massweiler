@@ -1,0 +1,19 @@
+---
+layout: layouts/page.njk
+title: Aktuelles
+intro: Neuigkeiten, Rückblicke und was wir gemeinsam bewegt haben.
+pagination:
+  data: collections.aktuelles
+  size: 9
+  alias: beitraege
+permalink: "/aktuelles/{% if pagination.pageNumber > 0 %}seite-{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<div class="grid grid-3">
+  {%- for b in beitraege %}{% include "partials/beitrag-karte.njk" %}{% endfor %}
+</div>
+{% if pagination.href.previous or pagination.href.next %}
+<nav class="btn-row" aria-label="Seiten">
+  {% if pagination.href.previous %}<a class="btn btn-secondary" href="{{ pagination.href.previous }}">← Neuere</a>{% endif %}
+  {% if pagination.href.next %}<a class="btn btn-secondary" href="{{ pagination.href.next }}">Ältere →</a>{% endif %}
+</nav>
+{% endif %}

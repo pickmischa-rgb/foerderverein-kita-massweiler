@@ -1,0 +1,33 @@
+---
+layout: layouts/page.njk
+title: Spenden
+intro: Jeder Euro kommt direkt bei den Kindern an. Vielen Dank für deine Unterstützung!
+---
+<div class="grid grid-2">
+  <div class="box box-tuerkis" style="margin:0">
+    <h2 style="margin-top:0">Spendenkonto</h2>
+    <dl class="bank">
+      <dt>Empfänger</dt><dd>{{ verein.bank.kontoinhaber }}</dd>
+      <dt>IBAN</dt><dd>{{ verein.bank.iban }} <button class="kopieren no-print" data-kopieren="{{ verein.bank.iban }}">Kopieren</button></dd>
+      <dt>BIC</dt><dd>{{ verein.bank.bic }}</dd>
+      <dt>Bank</dt><dd>{{ verein.bank.institut }}</dd>
+      <dt>Zweck</dt><dd>Spende</dd>
+    </dl>
+    {% if verein.paypal %}<p style="margin-top:1rem"><a class="btn btn-primary" href="{{ verein.paypal }}" rel="noopener">Mit PayPal spenden</a></p>{% endif %}
+  </div>
+  <div>
+    <h2 style="margin-top:0">Zuwendungsbestätigung</h2>
+    <p>Der {{ verein.name }} ist als gemeinnützig anerkannt. Spenden und Mitgliedsbeiträge sind daher steuerlich absetzbar.</p>
+    <ul>
+      <li><strong>Bis 300 €:</strong> Dem Finanzamt genügt der Kontoauszug als Nachweis.</li>
+      <li><strong>Über 300 €:</strong> Wir stellen gerne eine Zuwendungsbestätigung aus. Bitte gib dazu im Verwendungszweck deine Anschrift an oder <a href="/kontakt/">schreib uns kurz</a>.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Weitere Möglichkeiten zu helfen</h2>
+<div class="grid grid-3">
+  <div class="card"><div class="icon bg-sonne" aria-hidden="true">🎂</div><h3>Anlass-Spende</h3><p>Geburtstag, Hochzeit oder Jubiläum? Statt Geschenken um Spenden für den Förderverein bitten.</p></div>
+  <div class="card"><div class="icon bg-tuerkis" aria-hidden="true">🏢</div><h3>Unternehmen</h3><p>Firmen aus der Region können uns mit Geld- oder Sachspenden unterstützen. Wir danken gerne öffentlich!</p></div>
+  <div class="card"><div class="icon bg-koralle" aria-hidden="true">🧁</div><h3>Zeit &amp; Kuchen</h3><p>Hilf bei Festen mit oder backe einen Kuchen für den nächsten Basar.</p></div>
+</div>

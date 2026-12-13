@@ -1,0 +1,22 @@
+---
+layout: layouts/page.njk
+title: Termine
+intro: Feste, Basare, Aktionen und Versammlungen – hier seid ihr immer auf dem neuesten Stand.
+---
+<h2 style="margin-top:0">Kommende Termine</h2>
+<ul class="termin-liste" data-nur-kommend>
+  {%- for t in collections.termineKommend %}{% include "partials/termin.njk" %}{% endfor %}
+</ul>
+<p class="leer" data-leer-hinweis {% if collections.termineKommend.length %}hidden{% endif %}>Aktuell sind keine Termine geplant – schaut bald wieder vorbei!</p>
+
+<details style="margin-top:2.5rem">
+  <summary>Vergangene Termine anzeigen</summary>
+  <ul class="termin-liste" style="margin-top:1rem">
+    {%- for t in collections.termine | reverse %}{% include "partials/termin.njk" %}{% endfor %}
+  </ul>
+</details>
+
+<div class="box box-sonne">
+  <h3>Helfer gesucht!</h3>
+  <p>Für fast jede Veranstaltung freuen wir uns über Kuchenspenden und helfende Hände. <a href="/kontakt/">Meldet euch gerne!</a></p>
+</div>

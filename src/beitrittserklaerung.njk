@@ -1,0 +1,41 @@
+---
+layout: layouts/page.njk
+title: Beitrittserklärung
+intro: Bitte ausdrucken, ausfüllen, unterschreiben und im Kindergarten abgeben.
+---
+<p class="no-print"><button class="btn btn-primary" onclick="window.print()">🖨️ Formular drucken</button></p>
+
+<div class="formular-druck">
+  <h2 style="margin-top:0">Beitrittserklärung</h2>
+  <p>Hiermit erkläre ich meinen Beitritt zum <strong>{{ verein.name }}</strong>, {{ verein.adresse.strasse }}, {{ verein.adresse.plz }} {{ verein.adresse.ort }}. Die Satzung erkenne ich an.</p>
+
+  <div class="zwei">
+    <div><div class="feld"></div><div class="feld-label">Vorname, Name</div></div>
+    <div><div class="feld"></div><div class="feld-label">Geburtsdatum (freiwillig)</div></div>
+  </div>
+  <div class="feld"></div><div class="feld-label">Straße, Hausnummer</div>
+  <div class="zwei">
+    <div><div class="feld"></div><div class="feld-label">PLZ, Ort</div></div>
+    <div><div class="feld"></div><div class="feld-label">E-Mail / Telefon (für Einladungen und Infos)</div></div>
+  </div>
+  <p>Jahresbeitrag: <strong>{{ verein.beitrag.jahresbeitrag }}</strong> &nbsp;☐ oder freiwillig mehr: ________ € pro Jahr</p>
+  <div class="zwei" style="margin-top:1.5rem">
+    <div><div class="feld"></div><div class="feld-label">Ort, Datum</div></div>
+    <div><div class="feld"></div><div class="feld-label">Unterschrift</div></div>
+  </div>
+
+  <h3 style="margin-top:2rem">SEPA-Lastschriftmandat</h3>
+  <p style="font-size:.9rem">Gläubiger-Identifikationsnummer: <strong>{{ verein.glaeubigerId }}</strong> · Mandatsreferenz: wird separat mitgeteilt</p>
+  <p style="font-size:.9rem">Ich ermächtige den {{ verein.name }}, Zahlungen von meinem Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die vom Verein auf mein Konto gezogenen Lastschriften einzulösen. Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen.</p>
+  <div class="feld"></div><div class="feld-label">Kontoinhaber/in (falls abweichend)</div>
+  <div class="zwei">
+    <div><div class="feld"></div><div class="feld-label">IBAN</div></div>
+    <div><div class="feld"></div><div class="feld-label">Kreditinstitut</div></div>
+  </div>
+  <div class="zwei" style="margin-top:1.5rem">
+    <div><div class="feld"></div><div class="feld-label">Ort, Datum</div></div>
+    <div><div class="feld"></div><div class="feld-label">Unterschrift Kontoinhaber/in</div></div>
+  </div>
+
+  <p style="font-size:.8rem;margin-top:1.5rem">Datenschutz: Deine Daten werden ausschließlich zur Mitgliederverwaltung und für den Beitragseinzug verwendet und nicht an Dritte weitergegeben. Weitere Informationen: {{ site.url }}/datenschutz/</p>
+</div>
