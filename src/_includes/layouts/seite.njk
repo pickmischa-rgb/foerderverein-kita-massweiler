@@ -1,0 +1,43 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-head">
+  <div class="container">
+    <h1>{{ title }}</h1>
+    {% if intro %}<p class="lead">{{ intro }}</p>{% endif %}
+  </div>
+  {% include "partials/wave.njk" %}
+</section>
+<div class="container content">
+  {% if bereiche and bereiche.length %}
+  <div class="grid grid-2" style="margin-bottom:2rem">
+    {%- set farben = ["bg-sonne", "bg-tuerkis", "bg-koralle"] %}
+    {%- for b in bereiche %}
+    <div class="card">{% if b.icon %}<div class="icon {{ farben[loop.index0 % 3] }}" aria-hidden="true">{{ b.icon }}</div>{% endif %}<h3>{{ b.titel }}</h3><p>{{ b.text }}</p></div>
+    {%- endfor %}
+  </div>
+  {% endif %}
+
+  <div class="prose">{{ content | safe }}</div>
+
+  {% if page.fileSlug == "ueber-uns" %}
+  <h2>Der Vorstand</h2>
+  <div class="grid grid-3" style="margin-top:1rem">
+    {%- for p in verein.vorstand %}
+    <div class="card person">
+      {% if p.foto %}<img class="avatar" src="{{ p.foto }}" alt="{{ p.name }}" width="96" height="96">{% else %}<div class="avatar" aria-hidden="true">{{ p.name | first if p.name[0] != "[" else "?" }}</div>{% endif %}
+      <h3>{{ p.name }}</h3>
+      <p class="rolle">{{ p.rolle }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+  {% endif %}
+
+  {% if boxTitel or boxText %}
+  <div class="box box-tuerkis">
+    {% if boxTitel %}<h3>{{ boxTitel }}</h3>{% endif %}
+    {% if boxText %}<p>{{ boxText }}</p>{% endif %}
+    {% if boxLinkText %}<p><a href="{{ boxLinkZiel or '/kontakt/' }}">{{ boxLinkText }} →</a></p>{% endif %}
+  </div>
+  {% endif %}
+</div>

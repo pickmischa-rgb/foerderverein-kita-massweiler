@@ -94,6 +94,36 @@ content:
         label: Beschreibung
         type: rich-text
 
+  - name: ueber-uns
+    label: "Seite: Über uns"
+    type: file
+    path: src/seiten/ueber-uns.md
+    fields:
+      - { name: title, label: Seitentitel, type: string, required: true }
+      - { name: intro, label: Einleitung (unter dem Titel), type: text }
+      - { name: body, label: Haupttext, type: rich-text }
+      - { name: boxTitel, label: Hinweisbox – Überschrift, type: string }
+      - { name: boxText, label: Hinweisbox – Text, type: text }
+      - { name: boxLinkText, label: Hinweisbox – Linktext, type: string }
+      - { name: boxLinkZiel, label: "Hinweisbox – Linkziel (z. B. /kontakt/)", type: string }
+
+  - name: foerderung
+    label: "Seite: Was wir fördern"
+    type: file
+    path: src/seiten/foerderung.md
+    fields:
+      - { name: title, label: Seitentitel, type: string, required: true }
+      - { name: intro, label: Einleitung (unter dem Titel), type: text }
+      - name: bereiche
+        label: Förderbereiche (Kacheln)
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: "Symbol (ein Emoji, z. B. 🎨)", type: string }
+          - { name: titel, label: Titel, type: string }
+          - { name: text, label: Text, type: text }
+      - { name: body, label: Text unter den Kacheln, type: rich-text }
+
   - name: verein
     label: Vereinsdaten, Vorstand & Bank
     type: file

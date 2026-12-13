@@ -48,6 +48,8 @@ Einstieg: **https://app.pagescms.org** (oder unten auf der Webseite der Link „
 |---|---|
 | **Aktuelles (News)** | Neuigkeiten schreiben, mit Titelbild und Bildern im Text |
 | **Termine** | Veranstaltungen anlegen; vergangene verschwinden automatisch von der Seite |
+| **Seite: Über uns** | Einleitung, Text, Ziele und die Hinweisbox (der Vorstand kommt automatisch aus den Vereinsdaten) |
+| **Seite: Was wir fördern** | Einleitung, Förderbereiche (Kacheln mit Emoji-Symbol: hinzufügen, ändern, löschen, umsortieren) und Text darunter |
 | **Vereinsdaten, Vorstand & Bank** | Adresse, E-Mail, Vorstand (mit Fotos), Beitrag, IBAN, Satzung (PDF) usw. |
 | **Medien** | Bilder und PDF-Dokumente hochladen und verwalten |
 
