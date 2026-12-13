@@ -15,6 +15,7 @@ Gebaut mit [Eleventy](https://www.11ty.dev/), kostenlos gehostet über **GitHub 
 | **Mitglied werden** | Vorteile, Beitrag, 3 Schritte, häufige Fragen |
 | **Beitrittserklärung** | Druckfertiges Formular inkl. SEPA-Lastschriftmandat |
 | **Spenden** | Bankverbindung mit „IBAN kopieren“-Knopf, Infos zur Zuwendungsbestätigung, optional PayPal |
+| **Admin-Bereich** | Inhalte pflegen ohne Technikkenntnisse (siehe unten) |
 | **Kontakt** | Formular, das das eigene E-Mail-Programm öffnet (es werden keine Daten auf Servern gespeichert) |
 | **Satzung & Downloads**, **Impressum**, **Datenschutz** | Gesetzlich vorgeschriebene Seiten |
 
@@ -24,52 +25,50 @@ Die Seite ist für Handys optimiert, barrierearm (Tastatur, Screenreader) und wi
 
 ## 1. Erst einmal: Platzhalter ausfüllen
 
-Alle Vereinsdaten stehen an **einer Stelle**: `src/_data/verein.json`.
+Alle Vereinsdaten stehen an **einer Stelle**: im Admin-Bereich unter „Vereinsdaten, Vorstand & Bank“ (Datei `src/_data/verein.json`).
 Alles in `[eckigen Klammern]` ersetzen (Adresse, E-Mail, Vorstand, Registernummer, IBAN, Gläubiger-ID, Beitrag …).
 Solange ein Platzhalter nicht ausgefüllt ist, wird er auf der Webseite **gelb markiert**, damit nichts übersehen wird.
 
 Außerdem:
 - **Beispiel-Termine/Beiträge**: Alles mit `beispiel: true` ist ausgedacht und hat ein gelbes „Beispiel“-Etikett. Ersetzen oder löschen.
-- **Satzung**: als PDF unter `src/assets/downloads/satzung.pdf` hochladen.
+- **Satzung**: im Admin-Bereich unter „Vereinsdaten“ als PDF hochladen.
 - **Datenschutz**: unter Punkt 3 den Hosting-Anbieter eintragen.
-- **Vorstandsfotos** (optional): Bild nach `src/assets/img/` hochladen und in `verein.json` bei `"foto"` eintragen, z.&nbsp;B. `"/assets/img/vorstand-anna.jpg"`.
+- **Vorstandsfotos** (optional): im Admin-Bereich beim jeweiligen Vorstandsmitglied hochladen.
 
 > Impressum und Datenschutzerklärung sind sorgfältige Vorlagen, aber keine Rechtsberatung. Bitte einmal prüfen lassen, z.&nbsp;B. über den Landessportbund oder ein Vereinsberatungsangebot.
 
-## 2. Inhalte pflegen (ohne Programmierkenntnisse)
+## 2. Inhalte pflegen – der Admin-Bereich
 
-Alles geht direkt im Browser auf github.com: Datei öffnen → Stift-Symbol → ändern → „Commit changes“.
-Nach etwa 1 Minute ist die Änderung live.
+Die Inhalte werden über **Pages CMS** gepflegt: eine kostenlose Redaktionsoberfläche im Browser.
+**Redakteurinnen und Redakteure brauchen kein GitHub-Konto.** Sie werden per E-Mail eingeladen.
 
-### Neuen Termin anlegen
-Im Ordner `src/termine/` → „Add file“ → „Create new file“, Name z.&nbsp;B. `2027-05-08-flohmarkt.md`:
+Einstieg: **https://app.pagescms.org** (oder unten auf der Webseite der Link „Admin“).
 
-```markdown
----
-title: Kinderflohmarkt
-date: 2027-05-08
-uhrzeit: 10:00 – 13:00 Uhr
-ort: Kindergarten Maßweiler
----
-Kurze Beschreibung des Termins.
-```
+| Bereich | Was man dort tut |
+|---|---|
+| **Aktuelles (News)** | Neuigkeiten schreiben, mit Titelbild und Bildern im Text |
+| **Termine** | Veranstaltungen anlegen; vergangene verschwinden automatisch von der Seite |
+| **Vereinsdaten, Vorstand & Bank** | Adresse, E-Mail, Vorstand (mit Fotos), Beitrag, IBAN, Satzung (PDF) usw. |
+| **Medien** | Bilder und PDF-Dokumente hochladen und verwalten |
 
-### Neuen Beitrag unter „Aktuelles“ schreiben
-Im Ordner `src/aktuelles/` neue Datei, z.&nbsp;B. `2027-05-10-flohmarkt-rueckblick.md`:
+Nach dem Speichern ist die Änderung nach 1–2 Minuten online.
 
-```markdown
----
-title: Toller Erfolg beim Flohmarkt
-date: 2027-05-10
-teaser: Ein Satz, der auf der Startseite als Vorschau erscheint.
-bild: /assets/img/flohmarkt.jpg
----
-Hier steht der Text. **Fett**, *kursiv*, Listen mit „- “ am Zeilenanfang,
-und Links so: [Kontakt](/kontakt/).
-```
+### Einmalige Einrichtung (macht der Besitzer des GitHub-Kontos)
+1. Auf https://app.pagescms.org mit GitHub anmelden.
+2. Die **Pages CMS GitHub App** für das Repository `foerderverein-kita-massweiler` installieren (wird beim ersten Öffnen angeboten).
+3. Projekt öffnen → **Collaborators** → **Invite collaborator** → E-Mail-Adresse eintragen.
+   Die eingeladene Person bekommt eine E-Mail mit Link und meldet sich mit genau dieser Adresse an.
 
-Bilder vorher nach `src/assets/img/` hochladen (am besten verkleinert, unter 500 KB).
-**Wichtig:** Fotos, auf denen Kinder erkennbar sind, nur mit schriftlicher Einwilligung der Eltern!
+### Übergabe an neue Vorstände
+Neue Person einladen, alte Person unter „Collaborators“ entfernen. Fertig.
+Den GitHub-Besitz selbst kann man später bei Bedarf in eine GitHub-Organisation des Vereins verschieben
+(Repository → Settings → „Transfer ownership“), damit die Seite nicht an einem Privatkonto hängt.
+
+**Wichtig:** Fotos, auf denen Kinder erkennbar sind, nur mit schriftlicher Einwilligung der Eltern veröffentlichen!
+
+### Für Technikinteressierte
+Inhalte liegen als Textdateien im Repository (`src/aktuelles/`, `src/termine/`, `src/_data/verein.json`)
+und können auch direkt auf github.com bearbeitet werden. Die Felder des Admin-Bereichs sind in `.pages.yml` definiert.
 
 ## 3. Veröffentlichen mit GitHub Pages (einmalig)
 

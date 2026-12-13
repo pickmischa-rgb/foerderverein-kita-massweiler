@@ -7,7 +7,7 @@ intro: Wichtige Dokumente zum Nachlesen und Herunterladen.
   <div class="card"><h3>📄 Beitrittserklärung</h3><p>Zum Ausdrucken, inklusive SEPA-Lastschriftmandat.</p><a href="/beitrittserklaerung/">Formular öffnen →</a></div>
   <div class="card"><h3>📜 Satzung</h3>
     <p>Die aktuelle Satzung des Vereins.</p>
-    <p class="hinweis"><span class="platzhalter">Hinweis für den Vorstand:</span> Satzung als PDF unter <code>src/assets/downloads/satzung.pdf</code> ablegen – dann funktioniert der Link.</p>
-    <a href="/assets/downloads/satzung.pdf">Satzung (PDF) →</a>
+    {% if verein.satzung %}<a href="{{ verein.satzung }}">Satzung (PDF) herunterladen →</a>
+    {% else %}<p class="hinweis"><span class="platzhalter">Hinweis für den Vorstand:</span> Satzung im Admin-Bereich unter „Vereinsdaten“ hochladen.</p>{% endif %}
   </div>
 </div>

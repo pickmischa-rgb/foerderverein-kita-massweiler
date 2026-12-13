@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.url == "/admin/" %}<meta name="robots" content="noindex">{% endif %}
   <title>{% if title and title != "Start" %}{{ title }} | {% endif %}{{ verein.name }}</title>
   <meta name="description" content="{{ description or (verein.name + ' – wir unterstützen den ' + verein.kindergarten + ' mit Spenden, Aktionen und tatkräftiger Hilfe.') }}">
   <meta property="og:title" content="{{ title or verein.name }}">

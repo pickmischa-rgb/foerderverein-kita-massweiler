@@ -1,5 +1,4 @@
 {
-  "_hinweis": "Zentrale Vereinsdaten. Alles, was in [eckigen Klammern] steht, bitte durch echte Angaben ersetzen.",
   "name": "Förderverein Kindergarten Maßweiler e.V.",
   "kurzname": "Förderverein Kita Maßweiler",
   "kindergarten": "Kindergarten Maßweiler",
@@ -18,10 +17,26 @@
   "gemeinnuetzig": true,
   "finanzamt": "[Finanzamt ...]",
   "vorstand": [
-    { "rolle": "1. Vorsitzende", "name": "[Name]", "foto": "" },
-    { "rolle": "2. Vorsitzende/r", "name": "[Name]", "foto": "" },
-    { "rolle": "Kassenwart/in", "name": "[Name]", "foto": "" },
-    { "rolle": "Schriftführer/in", "name": "[Name]", "foto": "" }
+    {
+      "rolle": "1. Vorsitzende",
+      "name": "[Name]",
+      "foto": ""
+    },
+    {
+      "rolle": "2. Vorsitzende/r",
+      "name": "[Name]",
+      "foto": ""
+    },
+    {
+      "rolle": "Kassenwart/in",
+      "name": "[Name]",
+      "foto": ""
+    },
+    {
+      "rolle": "Schriftführer/in",
+      "name": "[Name]",
+      "foto": ""
+    }
   ],
   "beitrag": {
     "jahresbeitrag": "[12] €",
@@ -38,5 +53,6 @@
   "social": {
     "facebook": "",
     "instagram": ""
-  }
+  },
+  "satzung": ""
 }

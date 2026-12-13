@@ -1,0 +1,152 @@
+# Konfiguration für den Admin-Bereich (Pages CMS – https://app.pagescms.org)
+media:
+  - name: bilder
+    label: Bilder
+    input: src/assets/img/uploads
+    output: /assets/img/uploads
+    categories: [image]
+  - name: dokumente
+    label: Dokumente (PDF)
+    input: src/assets/downloads
+    output: /assets/downloads
+    categories: [document]
+
+content:
+  - name: aktuelles
+    label: Aktuelles (News)
+    type: collection
+    path: src/aktuelles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Überschrift
+        type: string
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: teaser
+        label: Kurzbeschreibung (Vorschau auf der Startseite, 1–2 Sätze)
+        type: text
+        required: true
+      - name: bild
+        label: Titelbild (optional – Kinderfotos nur mit Einverständnis der Eltern!)
+        type: image
+        options:
+          media: bilder
+      - name: bildAlt
+        label: Bildbeschreibung (für Blinde/Sehbehinderte)
+        type: string
+      - name: beispiel
+        label: Als „Beispiel“ markieren (nur für Platzhalter-Inhalte)
+        type: boolean
+        default: false
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          media: bilder
+
+  - name: termine
+    label: Termine
+    type: collection
+    path: src/termine
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, ort]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titel
+        type: string
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: uhrzeit
+        label: Uhrzeit (z. B. „14:00 – 17:00 Uhr“)
+        type: string
+      - name: ort
+        label: Ort
+        type: string
+      - name: beispiel
+        label: Als „Beispiel“ markieren (nur für Platzhalter-Inhalte)
+        type: boolean
+        default: false
+      - name: body
+        label: Beschreibung
+        type: rich-text
+
+  - name: verein
+    label: Vereinsdaten, Vorstand & Bank
+    type: file
+    path: src/_data/verein.json
+    format: json
+    fields:
+      - { name: name, label: Vereinsname, type: string, required: true }
+      - { name: kurzname, label: Kurzname, type: string }
+      - { name: kindergarten, label: "Name des Kindergartens (z. B. „Kindergarten Maßweiler“)", type: string }
+      - { name: kindergartenGenitiv, label: "… im Genitiv (z. B. „Kindergartens Maßweiler“)", type: string }
+      - { name: ort, label: Ort, type: string }
+      - { name: slogan, label: Slogan, type: string }
+      - name: adresse
+        label: Anschrift des Vereins
+        type: object
+        fields:
+          - { name: strasse, label: Straße und Hausnummer, type: string }
+          - { name: plz, label: PLZ, type: string }
+          - { name: ort, label: Ort, type: string }
+      - { name: email, label: E-Mail-Adresse, type: string }
+      - { name: telefon, label: Telefon (optional), type: string }
+      - name: vorstand
+        label: Vorstand
+        type: object
+        list: true
+        fields:
+          - { name: rolle, label: Funktion, type: string }
+          - { name: name, label: Name, type: string }
+          - { name: foto, label: Foto (optional), type: image, options: { media: bilder } }
+      - name: beitrag
+        label: Mitgliedsbeitrag
+        type: object
+        fields:
+          - { name: jahresbeitrag, label: "Jahresbeitrag (z. B. „12 €“)", type: string }
+          - { name: hinweis, label: Hinweis zum Beitrag, type: text }
+      - name: bank
+        label: Bankverbindung
+        type: object
+        fields:
+          - { name: kontoinhaber, label: Kontoinhaber, type: string }
+          - { name: iban, label: IBAN, type: string }
+          - { name: bic, label: BIC, type: string }
+          - { name: institut, label: Bank, type: string }
+      - { name: glaeubigerId, label: SEPA-Gläubiger-ID, type: string }
+      - { name: paypal, label: PayPal-Spendenlink (optional), type: string }
+      - { name: satzung, label: Satzung (PDF), type: file, options: { media: dokumente } }
+      - { name: registergericht, label: Registergericht, type: string }
+      - { name: registernummer, label: Vereinsregisternummer, type: string }
+      - { name: gemeinnuetzig, label: Als gemeinnützig anerkannt, type: boolean }
+      - { name: finanzamt, label: Finanzamt, type: string }
+      - name: social
+        label: Soziale Medien (optional)
+        type: object
+        fields:
+          - { name: facebook, label: Facebook-Link, type: string }
+          - { name: instagram, label: Instagram-Link, type: string }
